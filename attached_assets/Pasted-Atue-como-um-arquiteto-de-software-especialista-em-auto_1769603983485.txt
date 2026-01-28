@@ -1,0 +1,142 @@
+Atue como um arquiteto de software especialista em automação financeira,
+TOTVS Protheus e sistemas corporativos.
+
+Crie um sistema completo de automação para PRÉ-LANÇAMENTO DE NOTAS FISCAIS
+no TOTVS Protheus, considerando o cenário abaixo.
+
+=====================
+CONTEXTO DO NEGÓCIO
+=====================
+
+O sistema será utilizado pelo setor financeiro (Contas a Pagar) de empresas
+que utilizam TOTVS Protheus.
+
+Atualmente, as notas fiscais chegam de forma manual e o lançamento é feito
+manualmente no Protheus, consumindo tempo e gerando erros.
+
+O objetivo do sistema é AUTOMATIZAR O PRÉ-LANÇAMENTO DAS NOTAS, gerando um
+arquivo estruturado (Excel/CSV) pronto para conferência e posterior
+lançamento no Protheus.
+
+=====================
+ENTRADA DAS NOTAS
+=====================
+
+As notas fiscais chegam através de:
+- E-mail corporativo (anexos)
+- Download em páginas web
+- Formatos:
+  - PDF nativo
+  - PDF escaneado
+  - Arquivos ZIP contendo múltiplos PDFs
+
+O sistema deve:
+- Ler e-mails automaticamente
+- Identificar anexos válidos
+- Descompactar arquivos ZIP
+- Organizar os arquivos por data e fornecedor
+
+=====================
+DADOS A SEREM EXTRAÍDOS DO PDF
+=====================
+
+O sistema deve extrair automaticamente:
+- Nome do fornecedor
+- CNPJ do fornecedor (se possível)
+- Número da nota fiscal
+- Data de emissão
+- Data de vencimento
+- Valor total da nota
+
+Caso algum dado não seja identificado com segurança, o sistema deve:
+- Marcar a nota como "PENDENTE DE CONFERÊNCIA"
+- Incluir observação no relatório final
+
+=====================
+REGRAS DE NEGÓCIO
+=====================
+
+1. Validação de vencimento:
+   - O vencimento deve ter no mínimo 5 dias a partir da data atual
+   - Caso contrário, a nota deve ser sinalizada com ALERTA
+
+2. Rateio por Centro de Custo:
+   - O rateio NÃO vem do PDF
+   - O rateio é definido por FORNECEDOR
+   - Existe uma tabela externa de rateio contendo:
+     - Fornecedor
+     - Centro de Custo
+     - Percentual
+
+3. Aplicação do rateio:
+   - O sistema deve aplicar automaticamente o rateio com base na tabela
+   - Cada centro de custo deve gerar uma linha separada no resultado final
+
+=====================
+INTEGRAÇÃO COM PROTHEUS
+=====================
+
+- NÃO existe acesso a API ou ADVPL
+- NÃO existe layout oficial de importação
+- O sistema deve gerar:
+  - Excel ou CSV estruturado
+  - Cada linha representando um lançamento por Centro de Custo
+- O arquivo será utilizado para lançamento manual ou importação assistida
+  no Protheus
+
+=====================
+SAÍDA DO SISTEMA
+=====================
+
+O sistema deve gerar:
+1. Planilha final de lançamento contendo:
+   - Fornecedor
+   - Número da nota
+   - Data de emissão
+   - Data de vencimento
+   - Centro de Custo
+   - Valor rateado
+   - Status (OK / ALERTA / PENDENTE)
+
+2. Relatório de inconsistências:
+   - Notas com dados incompletos
+   - Notas com vencimento inferior a 5 dias
+   - Fornecedores sem regra de rateio cadastrada
+
+=====================
+REQUISITOS TÉCNICOS
+=====================
+
+- Linguagem principal: Python
+- Estrutura modular
+- Código organizado por camadas:
+  - Captura
+  - Processamento
+  - Regras de negócio
+  - Geração de saída
+- Logs claros para auditoria
+- Possibilidade de execução manual ou agendada
+
+=====================
+EVOLUÇÃO FUTURA (NÃO IMPLEMENTAR AGORA)
+=====================
+
+Deixar a arquitetura preparada para:
+- Uso de IA para interpretação de PDFs fora de padrão
+- Sugestão automática de centro de custo
+- Interface web
+- Transformação em produto SaaS
+
+=====================
+ENTREGA ESPERADA
+=====================
+
+Descreva:
+- Arquitetura do sistema
+- Fluxo de funcionamento
+- Estrutura de pastas
+- Pseudocódigo das principais funções
+- Pontos críticos e boas práticas
+- Riscos e como mitigá-los
+
+A resposta deve ser clara, técnica e focada em solução corporativa real.
